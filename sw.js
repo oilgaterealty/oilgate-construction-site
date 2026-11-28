@@ -1,5 +1,5 @@
-const CACHE_NAME = "og-construction-site-v2";
-const SHELL_ASSETS = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
+const CACHE_NAME = "og-construction-site-v3";
+const SHELL_ASSETS = ["/", "/index.html", "/manifest.webmanifest", "/icons/construction-192.png", "/icons/construction-512.png", "/icons/construction-maskable-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
