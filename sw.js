@@ -1,4 +1,4 @@
-const CACHE_NAME = "og-construction-site-v1";
+const CACHE_NAME = "og-construction-site-v2";
 const SHELL_ASSETS = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -20,6 +20,10 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === "/manifest.webmanifest") {
+    event.respondWith(fetch(req, { cache: "no-cache" }).catch(() => caches.match("/manifest.webmanifest")));
+    return;
+  }
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req).catch(() => caches.match("/index.html"))

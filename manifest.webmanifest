@@ -2,7 +2,7 @@
   "id": "/contractor",
   "name": "Oilgate Construction",
   "short_name": "OG Construction",
-  "start_url": "/contractor",
+  "start_url": "/admin",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0d0d0d",
